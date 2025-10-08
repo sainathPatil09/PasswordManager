@@ -1,8 +1,8 @@
-version: "3.8"
+# version: "3.8"
 
 services:
   mongo:
-    image: mongo:latest
+    image: mongo:6
     restart: always
     volumes: 
       - mongo-data:/data/db
@@ -14,38 +14,26 @@ services:
 
   backend:
     container_name: backend
-    image: wiings09/passopbackend:latest
+    image: passop-k8s-backend:v1
     environment:
       MONGO_URI: mongodb://mongo:27017/passop
     depends_on:
       - mongo
-    expose:
-      - "3000"
+    ports:
+      - "3000:3000"
 
   frontend:
       container_name: frontend
-      # build:
-      #   context: ./frontend
-      #   dockerfile: dockerfile
-      #   args:
-      #     VITE_REACT_APP_API_URL: http://backend:3000
-      #     VITE_REACT_APP_ENV_TYPE: "Production"
-      image: wiings09/passopfrontend:latest
-      volumes:
-      - frontend-build:/shared
+      image: passop-k8s-frontend:v1
       depends_on:
       - backend
       ports:
-      - "80:80"
+      - "8080:80"
 
 
 volumes:
   mongo-data: 
-  frontend-build:
 
-networks:
-  default:
-    name: passwordmanager-net
 
 
     

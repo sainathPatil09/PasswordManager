@@ -5,11 +5,11 @@ import "react-toastify/dist/ReactToastify.css";
 import { v4 as uuidv4 } from "uuid";
 
 const Manager = () => {
-  const envType = import.meta.env.VITE_REACT_APP_ENV_TYPE;
-  console.log(envType)
-  console.log(import.meta.env.VITE_REACT_APP_API_URL)
+  // const envType = import.meta.env.VITE_REACT_APP_ENV_TYPE;
+  // console.log(envType)
+  // console.log(import.meta.env.VITE_REACT_APP_API_URL)
   
-  const apiUrl = envType === "Production" ? import.meta.env.VITE_REACT_APP_API_URL : "http://localhost:3000";
+  const apiUrl =  import.meta.env.VITE_REACT_APP_API_URL
   
   console.log(apiUrl)
   const ref = useRef();
@@ -19,7 +19,7 @@ const Manager = () => {
   const [passwordArray, setPasswordArray] = useState([]);
 
   const getPasswords = async () => {
-    let req = await fetch(`/api`);
+    let req = await fetch(`${apiUrl}/api`);
     let passwords = await req.json();
     console.log(passwords);
     setPasswordArray(passwords);
@@ -64,14 +64,14 @@ const Manager = () => {
       form.password.length > 3 &&
       form.username.length > 3
     ) {
-      await fetch(`/api`, {
-        method: "DELETE",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ id: form.id }),
-      });
+      // await fetch(`/api`, {
+      //   method: "DELETE",
+      //   headers: { "Content-Type": "application/json" },
+      //   body: JSON.stringify({ id: form.id }),
+      // });
 
       setPasswordArray([...passwordArray, { ...form, id: uuidv4() }]);
-      await fetch(`/api`, {
+      await fetch(`${apiUrl}/api`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ ...form, id: uuidv4() }),
@@ -90,7 +90,7 @@ const Manager = () => {
       //   progress: undefined,
       //   theme: "light",
       // });
-      alert("Password saved successfully");
+      // alert("Password saved successfully");
     } else {
       toast("Error : Password not saved");
     }
@@ -100,7 +100,7 @@ const Manager = () => {
     if (confirm("Are you sure want to delete password") === true) {
       console.log("deleting password" + id);
       setPasswordArray(passwordArray.filter((item) => item.id !== id));
-      let res = await fetch(`/api`, {
+      let res = await fetch(`${apiUrl}/api`, {
         method: "DELETE",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ id }),

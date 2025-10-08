@@ -21,7 +21,6 @@ const app = express()
 const port = 3000
 app.use(bodyparser.json())
 app.use(cors())
-client.connect();
 
 async function connectDB() {
   try {
@@ -69,5 +68,5 @@ app.delete('/api', async(req, res) => {
 })
 
 app.listen(port, () => {
-  console.log(`Example app listening on port http://localhost:${port}`)
+  console.log(`Example app listening on port ${port}`)
 })
